@@ -1,19 +1,27 @@
-import dpsLogo from './assets/DPS.svg';
-import './App.css';
+import { useState } from "react";
+import AddressForm from "./components/AddressForm";
+import ValidationResult from "./components/ValidationResult";
+import { Address } from "./types/Address";
+import "./App.css";
 
 function App() {
-	return (
-		<>
-			<div>
-				<a href="https://www.digitalproductschool.io/" target="_blank">
-					<img src={dpsLogo} className="logo" alt="DPS logo" />
-				</a>
-			</div>
-			<div className="home-card">
-				<p>Your solution goes here 😊</p>
-			</div>
-		</>
-	);
+  const [address, setAddress] = useState<Address | null>(null);
+  const [meta, setMeta] = useState<any>(null);
+
+  const onValid = (addr: Address, m: any) => {
+    setAddress(addr);
+    setMeta(m);
+  };
+
+  return (
+    <div className="container">
+      {!address ? (
+        <AddressForm onValid={onValid} />
+      ) : (
+        <ValidationResult address={address} meta={meta} onBack={() => { setAddress(null); setMeta(null); }} />
+      )}
+    </div>
+  );
 }
 
 export default App;
